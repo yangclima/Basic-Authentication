@@ -1,6 +1,9 @@
 const express = require("express");
+const authMiddleware = require("./auth");
 
 const app = express();
+
+app.use(authMiddleware);
 
 app.get("/", (req, res) => {
   res.send("Hello, World!");
